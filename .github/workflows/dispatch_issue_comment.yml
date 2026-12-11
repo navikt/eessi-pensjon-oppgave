@@ -20,7 +20,7 @@ jobs:
       issues: write
     steps:
       - name: Slash Command Dispatch
-        uses: peter-evans/slash-command-dispatch@v1
+        uses: peter-evans/slash-command-dispatch@ace7a198016ae74cd286677c7e7f7e266eb18bc4 # v1
         with:
           token: ${{ secrets.DISPATCH_TOKEN }}
           reaction-token: ${{ secrets.GITHUB_TOKEN }}

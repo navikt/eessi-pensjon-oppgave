@@ -37,7 +37,7 @@ jobs:
           export TZ=CET
           ./gradlew build --stacktrace
 
-      - uses: nais/docker-build-push@v0
+      - uses: nais/docker-build-push@588f76a6f45aeb1e75d5e8417ec6ef6d79b2b39f # v0
         id: docker-push
         with:
           team: eessipensjon
@@ -51,7 +51,7 @@ jobs:
         run: echo "IMAGE=${{ steps.docker-push.outputs.image }}"
 
       - name: 'Deploy to DEV'
-        uses: nais/deploy/actions/deploy@v2
+        uses: nais/deploy/actions/deploy@6fe576e10c7a325643bad96566bd6cb180a2f782 # v2
         env:
           CLUSTER: dev-gcp
           RESOURCE: nais/dev-gcp.yml
@@ -62,7 +62,7 @@ jobs:
           curl -v -s -X POST https://api.github.com/repos/${{ github.repository }}/git/refs -H "Authorization: token  ${{ secrets.GITHUB_TOKEN }}" -d '{ "ref": "refs/tags/${{ env.DATE }}---${{ env.COMMIT_HASH }}",  "sha": "${{ env.COMMIT_HASH }}" }'
 
       - name: 'Dispatch PROD'
-        uses: peter-evans/repository-dispatch@v2
+        uses: peter-evans/repository-dispatch@bf47d102fdb849e755b0b0023ea3e81a44b6f570 # v2
         with:
           repository: ${{ github.repository }}
           event-type: deploy-prod

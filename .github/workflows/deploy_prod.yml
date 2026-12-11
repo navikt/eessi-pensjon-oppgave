@@ -27,7 +27,7 @@ jobs:
           echo "image-tag: ${{ github.event.client_payload.image }}"
 
       - name: 'NAIS-deploy to PROD'
-        uses: nais/deploy/actions/deploy@v2
+        uses: nais/deploy/actions/deploy@6fe576e10c7a325643bad96566bd6cb180a2f782 # v2
         env:
           CLUSTER: prod-gcp
           RESOURCE: nais/prod-gcp.yml
