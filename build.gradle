@@ -4,7 +4,7 @@ buildscript {
         springBootVersion = '4.2.0'
         springKafkaVersion = '4.2.0'
         archunitVersion = '1.5.1'
-        tokenSupportVersion = '7.1.0'
+        tokenSupportVersion = '7.1.5'
 
         // TEST
         jacksonModuleKotlinVersion = '2.23.0'
